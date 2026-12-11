@@ -28,6 +28,9 @@ def validate_inputs(pincode, cod_amount):
     if re.fullmatch(r"[0-9]{6}", pincode) is None:
         raise ValueError("pincode must contain exactly six digits.")
 
+    if "_" in cod_amount:
+        raise ValueError("cod_amount must not contain underscores.")
+
     try:
         amount = Decimal(cod_amount)
     except InvalidOperation:
